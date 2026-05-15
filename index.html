@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ralph Snowball — Photographs of Newcastle</title>
+<meta name="description" content="The Ralph Snowball Photographic Collection at Newcastle Libraries — browse, search and filter." />
+<meta name="image-base" content="https://pub-6b40a3efd7b1430fb9e094499435ba64.r2.dev" />
+<meta name="robots" content="noindex,nofollow" />
+<style>
+:root {
+  --ink: #1a1410;
+  --paper: #f4ecdf;
+  --paper-deep: #ebe0cc;
+  --line: #c8b896;
+  --line-strong: #8a7a5a;
+  --accent: #9b3d1f;
+  --accent-soft: #c47a5c;
+  --shadow: 0 1px 0 rgba(20,16,12,.05), 0 4px 16px rgba(60,40,20,.08);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Hoefler Text", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+a { color: var(--accent); }
+
+/* ---------- header ---------- */
+header.masthead {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 24px 18px;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.masthead-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+.brand small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--line-strong);
+  margin-top: 2px;
+}
+.stats {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+.ack {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  color: var(--line-strong);
+  font-style: italic;
+}
+.controls {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.searchwrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.search {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 9px 12px 9px 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffaf0;
+  outline: none;
+  transition: border-color .15s;
+}
+.search:focus { border-color: var(--accent); }
+.searchwrap::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px; height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+.searchwrap::after {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  width: 8px;
+  height: 1.5px;
+  background: var(--line-strong);
+  transform: rotate(45deg);
+  transform-origin: left center;
+}
+.btn {
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--line-strong); }
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+select.sort {
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 28px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffaf0;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path fill='%238a7a5a' d='M2 4l4 4 4-4z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+}
+
+/* ---------- filters ---------- */
+.filter-bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  padding: 12px 24px;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.filter-group:last-child { margin-bottom: 0; }
+.filter-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--line-strong);
+  margin-right: 4px;
+  min-width: 80px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffaf0;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.chip:hover { border-color: var(--line-strong); }
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.chip .count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+.chip[aria-pressed="true"] .count { opacity: 0.75; }
+
+.collapse-btn {
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--line-strong);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.collapse-btn:hover { color: var(--ink); }
+
+.more-chips { display: none; }
+.more-chips.open { display: contents; }
+
+/* ---------- grid ---------- */
+main {
+  padding: 18px 24px 80px;
+}
+.results-meta {
+  font-size: 13px;
+  color: var(--line-strong);
+  margin: 8px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.results-meta .clear { color: var(--accent); cursor: pointer; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.card {
+  position: relative;
+  background: #fffaf0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, border-color .12s;
+}
+.card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+  border-color: var(--line-strong);
+}
+.card .imgwrap {
+  background: var(--paper-deep);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card .meta {
+  padding: 9px 11px 11px;
+}
+.card .title {
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .sub {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--line-strong);
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.card .sub .pixel {
+  font-variant-numeric: tabular-nums;
+}
+.card .heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(244,236,223,0.92);
+  border: 1px solid rgba(138,122,90,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.55;
+  transition: opacity .15s, background .15s;
+}
+.card:hover .heart, .card .heart.fav { opacity: 1; }
+.card .heart.fav { color: var(--accent); background: #fff; }
+.card .badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  background: rgba(26,20,16,0.88);
+  color: var(--paper);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* ---------- empty / loading ---------- */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--line-strong);
+}
+.empty h2 {
+  font-family: var(--serif);
+  color: var(--ink);
+  margin: 0 0 6px;
+  font-weight: 400;
+}
+.loader {
+  text-align: center;
+  padding: 40px;
+  color: var(--line-strong);
+  font-size: 14px;
+}
+
+/* ---------- lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,16,12,0.92);
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+}
+.lightbox.open { display: flex; }
+.lb-top {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  align-items: center;
+  color: var(--paper);
+}
+.lb-top .lb-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  flex: 1;
+  margin: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-top .btn {
+  background: rgba(244,236,223,0.12);
+  border-color: rgba(244,236,223,0.3);
+  color: var(--paper);
+}
+.lb-top .btn:hover {
+  background: rgba(244,236,223,0.22);
+}
+.lb-body {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+.lb-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  min-width: 0;
+}
+.lb-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: #fffaf0;
+  border-radius: 4px;
+}
+.lb-side {
+  width: 340px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 22px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  font-size: 14px;
+}
+.lb-side h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.lb-side dl { margin: 18px 0 0; }
+.lb-side dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--line-strong);
+  margin-top: 14px;
+}
+.lb-side dd {
+  margin: 3px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lb-tags {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lb-tags .chip { pointer-events: none; }
+.lb-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lb-credit {
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  color: var(--line-strong);
+  font-style: italic;
+  line-height: 1.4;
+}
+.page-foot {
+  border-top: 1px solid var(--line);
+  padding: 20px 24px;
+  font-size: 12px;
+  color: var(--line-strong);
+  text-align: center;
+  font-style: italic;
+  background: var(--paper-deep);
+}
+.page-foot a { color: var(--accent); text-decoration: none; }
+.page-foot a:hover { text-decoration: underline; }
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  background: rgba(244,236,223,0.18);
+  border: 1px solid rgba(244,236,223,0.35);
+  border-radius: 50%;
+  color: var(--paper);
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.lb-arrow:hover { background: rgba(244,236,223,0.3); }
+.lb-arrow.prev { left: 16px; }
+.lb-arrow.next { right: 356px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px) {
+  header.masthead { padding: 16px 16px 12px; }
+  .brand { font-size: 22px; }
+  .filter-bar { padding: 10px 16px; }
+  .filter-label { min-width: auto; }
+  main { padding: 14px 14px 80px; }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .card .title { font-size: 13px; }
+  .lb-body { flex-direction: column; }
+  .lb-image { padding: 8px; }
+  .lb-side {
+    width: 100%;
+    max-height: 45vh;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+  .lb-arrow.next { right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-row">
+    <div class="brand">
+      Ralph Snowball
+      <small>Photographic record of Newcastle &amp; the Hunter</small>
+    </div>
+    <div class="ack">
+      Images created by Ralph Snowball, held by the University of Newcastle Library's Special Collections.
+    </div>
+    <div class="stats" id="stats">Loading…</div>
+  </div>
+  <div class="controls">
+    <div class="searchwrap">
+      <input class="search" id="q" type="search" placeholder="Search titles, notes, places…" autocomplete="off" />
+    </div>
+    <select class="sort" id="sort" aria-label="Sort order">
+      <option value="title">Sort: Title (A→Z)</option>
+      <option value="title-desc">Sort: Title (Z→A)</option>
+      <option value="size-desc">Sort: Largest scan first</option>
+      <option value="size">Sort: Smallest scan first</option>
+      <option value="modified-desc">Sort: Recently updated</option>
+      <option value="year">Sort: Earliest year</option>
+      <option value="year-desc">Sort: Latest year</option>
+    </select>
+    <button class="btn" id="favOnly" aria-pressed="false">♥ Favourites</button>
+    <button class="btn" id="clearAll">Clear filters</button>
+  </div>
+</header>
+
+<section class="filter-bar">
+  <div class="filter-group" id="cats">
+    <span class="filter-label">Subject</span>
+  </div>
+  <div class="filter-group" id="locs">
+    <span class="filter-label">Place</span>
+  </div>
+  <div class="filter-group" id="tags">
+    <span class="filter-label">Detail</span>
+  </div>
+</section>
+
+<main>
+  <div class="results-meta" id="meta"></div>
+  <div class="grid" id="grid"></div>
+  <div class="loader" id="loader">Loading manifest…</div>
+  <div class="empty" id="empty" style="display:none">
+    <h2>No matches</h2>
+    <div>Try removing a filter or clearing your search.</div>
+  </div>
+</main>
+
+<footer class="page-foot">
+  Images created by Ralph Snowball, held by the
+  <a href="https://newcastle.edu.au/library" target="_blank" rel="noopener">University of Newcastle Library's Special Collections</a>.
+</footer>
+
+<div class="lightbox" id="lb">
+  <div class="lb-top">
+    <button class="btn" id="lbClose">← Back</button>
+    <div class="lb-title" id="lbTitle"></div>
+    <button class="btn" id="lbFav">♡ Favourite</button>
+  </div>
+  <div class="lb-body" style="position:relative">
+    <div class="lb-arrow prev" id="lbPrev">‹</div>
+    <div class="lb-image">
+      <img id="lbImg" alt="" />
+    </div>
+    <div class="lb-arrow next" id="lbNext">›</div>
+    <aside class="lb-side">
+      <h3 id="lbHeading"></h3>
+      <div id="lbId" style="font-size:12px;color:var(--line-strong);font-variant-numeric:tabular-nums"></div>
+      <dl>
+        <dt>Notes</dt><dd id="lbNotes"></dd>
+        <dt>Identifier</dt><dd id="lbSummary"></dd>
+        <dt>Dimensions</dt><dd id="lbDims"></dd>
+      </dl>
+      <div class="lb-tags" id="lbTags"></div>
+      <div class="lb-actions">
+        <a class="btn btn-primary" id="lbDownload" target="_blank" rel="noopener">Open full scan</a>
+      </div>
+      <p class="lb-credit">
+        Image by Ralph Snowball. Held by the University of Newcastle Library's Special Collections.
+      </p>
+    </aside>
+  </div>
+</div>
+
+<script>
+(async function() {
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+const STATE_KEY = "snowball-state-v1";
+const FAVS_KEY = "snowball-favs-v1";
+// Image bases. THUMB_DIR is always served from the same origin as the page
+// (small enough for GitHub Pages). VIEW_DIR and FULL_DIR are overridden to
+// Cloudflare R2 in production by adding a <meta name="image-base" ...>
+// to the page or by editing the constants below.
+const ASSET_BASE = (document.querySelector('meta[name="image-base"]') || {}).content || "";
+const THUMB_DIR = "thumbs/";
+const VIEW_DIR = (ASSET_BASE ? ASSET_BASE.replace(/\/?$/, "/") : "") + "views/";
+const FULL_DIR = (ASSET_BASE ? ASSET_BASE.replace(/\/?$/, "/") : "") + "originals/";
+
+const state = Object.assign({
+  q: "",
+  cats: [],   // selected primary categories
+  locs: [],   // selected locations
+  tags: [],   // selected detail tags
+  favOnly: false,
+  sort: "title",
+}, JSON.parse(localStorage.getItem(STATE_KEY) || "{}"));
+let favs = new Set(JSON.parse(localStorage.getItem(FAVS_KEY) || "[]"));
+let records = [];
+
+function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
+function saveFavs() { localStorage.setItem(FAVS_KEY, JSON.stringify([...favs])); }
+
+// ---- load ----
+try {
+  const res = await fetch("manifest.json", { cache: "no-store" });
+  records = await res.json();
+} catch (e) {
+  $("#loader").textContent = "Couldn't load manifest.json — check it sits next to index.html.";
+  return;
+}
+$("#loader").remove();
+$("#stats").textContent = records.length.toLocaleString() + " photographs · " +
+  records.filter(r => r.width >= 3000).length.toLocaleString() + " high-resolution scans";
+
+// ---- build filter chips ----
+function countBy(field) {
+  const m = new Map();
+  for (const r of records) {
+    const v = r[field];
+    if (Array.isArray(v)) v.forEach(x => m.set(x, (m.get(x) || 0) + 1));
+    else if (v) m.set(v, (m.get(v) || 0) + 1);
+  }
+  return [...m.entries()].sort((a, b) => b[1] - a[1]);
+}
+function buildChips(container, items, stateKey, opts = {}) {
+  container.querySelectorAll(".chip,.collapse-btn,.more-chips-end").forEach(n => n.remove());
+  const limit = opts.limit || items.length;
+  const more = document.createElement("span");
+  more.className = "more-chips";
+  items.forEach((entry, i) => {
+    const [name, n] = entry;
+    const el = document.createElement("button");
+    el.className = "chip";
+    el.setAttribute("aria-pressed", state[stateKey].includes(name) ? "true" : "false");
+    el.innerHTML = `${name} <span class="count">${n}</span>`;
+    el.onclick = () => {
+      const arr = state[stateKey];
+      const j = arr.indexOf(name);
+      if (j >= 0) arr.splice(j, 1); else arr.push(name);
+      el.setAttribute("aria-pressed", j >= 0 ? "false" : "true");
+      saveState();
+      render();
+    };
+    if (i < limit) container.appendChild(el);
+    else more.appendChild(el);
+  });
+  if (items.length > limit) {
+    container.appendChild(more);
+    const btn = document.createElement("button");
+    btn.className = "collapse-btn";
+    btn.textContent = `+${items.length - limit} more`;
+    btn.onclick = () => {
+      more.classList.toggle("open");
+      btn.textContent = more.classList.contains("open")
+        ? "Show fewer" : `+${items.length - limit} more`;
+    };
+    container.appendChild(btn);
+  }
+}
+buildChips($("#cats"), countBy("primary"), "cats");
+buildChips($("#locs"), countBy("locations"), "locs", { limit: 10 });
+buildChips($("#tags"), countBy("tags"), "tags", { limit: 10 });
+
+// ---- filter + sort ----
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  return records.filter(r => {
+    if (state.favOnly && !favs.has(r.irn)) return false;
+    if (state.cats.length && !state.cats.includes(r.primary)) return false;
+    if (state.locs.length && !r.locations.some(l => state.locs.includes(l))) return false;
+    if (state.tags.length && !r.tags.some(t => state.tags.includes(t))) return false;
+    if (q) {
+      const hay = (r.title + " " + r.notes + " " + r.locations.join(" ") + " " + r.tags.join(" ")).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function sortList(list) {
+  const sort = state.sort;
+  const c = new Intl.Collator("en", { sensitivity: "base" });
+  const sorted = list.slice();
+  if (sort === "title") sorted.sort((a, b) => c.compare(a.title, b.title));
+  else if (sort === "title-desc") sorted.sort((a, b) => c.compare(b.title, a.title));
+  else if (sort === "size-desc") sorted.sort((a, b) => b.size_bytes - a.size_bytes);
+  else if (sort === "size") sorted.sort((a, b) => a.size_bytes - b.size_bytes);
+  else if (sort === "modified-desc") sorted.sort((a, b) => (b.modified || "").localeCompare(a.modified || ""));
+  else if (sort === "year") sorted.sort((a, b) => (a.years[0] || 9999) - (b.years[0] || 9999));
+  else if (sort === "year-desc") sorted.sort((a, b) => (b.years[0] || 0) - (a.years[0] || 0));
+  return sorted;
+}
+
+// ---- render ----
+const grid = $("#grid");
+let visibleList = [];
+let io;
+function render() {
+  visibleList = sortList(filtered());
+  $("#meta").innerHTML = `
+    <span>${visibleList.length.toLocaleString()} of ${records.length.toLocaleString()} photographs</span>
+    ${(state.q || state.cats.length || state.locs.length || state.tags.length || state.favOnly)
+      ? `<span class="clear" id="clearInline">Clear all filters</span>` : ""}`;
+  if ($("#clearInline")) $("#clearInline").onclick = clearAll;
+  $("#empty").style.display = visibleList.length ? "none" : "block";
+  grid.innerHTML = "";
+  if (io) io.disconnect();
+  io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        const img = e.target.querySelector("img");
+        if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); }
+        io.unobserve(e.target);
+      }
+    }
+  }, { rootMargin: "300px" });
+
+  const frag = document.createDocumentFragment();
+  visibleList.forEach((r, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.idx = idx;
+    const hires = r.width >= 3000;
+    card.innerHTML = `
+      <div class="imgwrap"><img alt="${escAttr(r.title)}" loading="lazy" data-src="${THUMB_DIR + encodeURIComponent(r.image)}"/></div>
+      ${hires ? `<span class="badge">${r.width.toLocaleString()}px</span>` : ""}
+      <button class="heart ${favs.has(r.irn) ? 'fav' : ''}" data-fav title="Favourite">${favs.has(r.irn) ? '♥' : '♡'}</button>
+      <div class="meta">
+        <div class="title">${escHtml(r.title)}</div>
+        <div class="sub">
+          ${r.locations.slice(0, 2).map(l => `<span>${escHtml(l)}</span>`).join("")}
+          ${r.years.length ? `<span class="pixel">${r.years[0]}</span>` : ""}
+        </div>
+      </div>`;
+    card.onclick = ev => {
+      if (ev.target.closest("[data-fav]")) {
+        toggleFav(r.irn, ev.target.closest("[data-fav]"));
+        return;
+      }
+      openLightbox(idx);
+    };
+    frag.appendChild(card);
+    io.observe(card);
+  });
+  grid.appendChild(frag);
+}
+
+function toggleFav(irn, btn) {
+  if (favs.has(irn)) { favs.delete(irn); btn.classList.remove("fav"); btn.textContent = "♡"; }
+  else { favs.add(irn); btn.classList.add("fav"); btn.textContent = "♥"; }
+  saveFavs();
+  if (state.favOnly) render();
+}
+
+function clearAll() {
+  state.q = ""; state.cats = []; state.locs = []; state.tags = []; state.favOnly = false;
+  $("#q").value = "";
+  $("#favOnly").setAttribute("aria-pressed", "false");
+  buildChips($("#cats"), countBy("primary"), "cats");
+  buildChips($("#locs"), countBy("locations"), "locs", { limit: 10 });
+  buildChips($("#tags"), countBy("tags"), "tags", { limit: 10 });
+  saveState(); render();
+}
+
+// ---- search + sort + buttons ----
+$("#q").value = state.q;
+$("#q").addEventListener("input", e => {
+  state.q = e.target.value;
+  saveState();
+  clearTimeout(window._t);
+  window._t = setTimeout(render, 120);
+});
+$("#sort").value = state.sort;
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; saveState(); render(); });
+$("#favOnly").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+$("#favOnly").addEventListener("click", () => {
+  state.favOnly = !state.favOnly;
+  $("#favOnly").setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+  saveState(); render();
+});
+$("#clearAll").addEventListener("click", clearAll);
+
+// ---- lightbox ----
+let lbIndex = -1;
+function openLightbox(idx) {
+  lbIndex = idx;
+  const r = visibleList[idx];
+  $("#lb").classList.add("open");
+  $("#lbHeading").textContent = r.title;
+  $("#lbTitle").textContent = r.title;
+  $("#lbId").textContent = `irn ${r.irn} · media ${r.media_key}`;
+  $("#lbNotes").textContent = r.notes || "—";
+  $("#lbSummary").textContent = r.summary || "—";
+  $("#lbDims").textContent = `${r.width.toLocaleString()} × ${r.height.toLocaleString()} px · ${(r.size_bytes/1024/1024).toFixed(2)} MB`;
+  $("#lbImg").src = VIEW_DIR + encodeURIComponent(r.image);
+  $("#lbDownload").href = FULL_DIR + encodeURIComponent(r.filename);
+  $("#lbDownload").setAttribute("download", r.filename);
+  const mb = (r.size_bytes/1024/1024).toFixed(1);
+  $("#lbDownload").textContent = `Download original (${mb} MB)`;
+  const tags = [r.primary, ...r.locations, ...r.tags];
+  $("#lbTags").innerHTML = tags.map(t => `<span class="chip">${escHtml(t)}</span>`).join("");
+  $("#lbFav").textContent = favs.has(r.irn) ? "♥ Favourited" : "♡ Favourite";
+  document.body.style.overflow = "hidden";
+}
+function closeLb() {
+  $("#lb").classList.remove("open");
+  $("#lbImg").src = "";
+  document.body.style.overflow = "";
+}
+$("#lbClose").addEventListener("click", closeLb);
+$("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeLb(); });
+$("#lbPrev").addEventListener("click", () => { if (lbIndex > 0) openLightbox(lbIndex - 1); });
+$("#lbNext").addEventListener("click", () => { if (lbIndex < visibleList.length - 1) openLightbox(lbIndex + 1); });
+$("#lbFav").addEventListener("click", () => {
+  const r = visibleList[lbIndex];
+  if (favs.has(r.irn)) favs.delete(r.irn); else favs.add(r.irn);
+  saveFavs();
+  $("#lbFav").textContent = favs.has(r.irn) ? "♥ Favourited" : "♡ Favourite";
+  // also refresh card heart
+  const c = grid.querySelector(`.card[data-idx="${lbIndex}"] .heart`);
+  if (c) {
+    if (favs.has(r.irn)) { c.classList.add("fav"); c.textContent = "♥"; }
+    else { c.classList.remove("fav"); c.textContent = "♡"; }
+  }
+});
+document.addEventListener("keydown", e => {
+  if (!$("#lb").classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowLeft" && lbIndex > 0) openLightbox(lbIndex - 1);
+  else if (e.key === "ArrowRight" && lbIndex < visibleList.length - 1) openLightbox(lbIndex + 1);
+});
+
+// ---- helpers ----
+function escHtml(s) { return (s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function escAttr(s) { return escHtml(s).replace(/'/g, "&#39;"); }
+
+render();
+})();
+</script>
+</body>
+</html>
